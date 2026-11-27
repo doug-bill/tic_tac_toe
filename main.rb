@@ -1,5 +1,5 @@
 # These instructions can be deleted after the project completion
-# 
+#
 # Project: Tic Tac Toe
 # Introduction
 
@@ -41,7 +41,8 @@ class Game
 
     until game_over
      
-      print "\e[H\e[2J" 
+      #print "\e[H\e[2J"
+      print "\x1B[1;1H\x1B[2J"
       puts "Welcome to Tic-Tac-toe\n"
 
       @board.display
@@ -51,12 +52,12 @@ class Game
       player = players[whos_turn]
 
       if num.between?(1, 9) && @board.read_space(i) == "   "
-          @board.place_mark(i, player.mark)
+        @board.place_mark(i, player.mark)
 
         if @board.winner?
 
           @board.display
-          puts "#{player.mark} Wins!"
+          puts "\n #{player.mark} Wins!"
           game_over = true
         elsif @board.full?
           puts "That's a Draw"

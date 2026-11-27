@@ -34,7 +34,7 @@ class Board
       values = line.map{ |index| @spaces[index] }
       values.uniq.length == 1 && values.first != "   "
     end
-  end 
+  end
 
   def full?
     @spaces.all? { |cell| cell != "   " }
