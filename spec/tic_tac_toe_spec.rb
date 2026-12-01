@@ -5,18 +5,49 @@
 #     Test each of your critical methods to make sure they function properly and handle edge cases.
 #     Use mocks/doubles to isolate methods to make sure that they’re sending back the right outputs.
 
-require "../lib/board"
-
-# frozen_string_literal: true
+require_relative "../lib/board"
 
 RSpec.describe Board do
+  let(:board) { Board.new }
+
+  before do
+    board.place_mark(0, " X ")
+    board.place_mark(1, " X ")
+    board.place_mark(2, " X ")
+  end
   describe "winner?" do
-    it "Checks for the win condition" do
-      expect(win_conditions).to eq([
-      [0, 1, 2], [3, 4, 5], [6, 7, 8],
-      [0, 3, 6], [1, 4, 7], [2, 5, 8],
-      [0, 4, 8], [2, 4, 6]
-    ])
+    it "Wins when it has the top row" do
+      expect(board.winner?).to eq(true)
+    end
+  end
+
+  before do
+    board.place_mark(3, " O ")
+    board.place_mark(4, " O ")
+    board.place_mark(5, " O ")
+  end
+
+  describe "winner?" do
+    it "Wins when it has the middle row" do
+      expect(board.winner?).to eq(true)
+    end
+  end
+
+  before do
+    board.place_mark(1, " X ")
+    board.place_mark(2, " O ")
+    board.place_mark(3, " X ")
+    board.place_mark(4, " X ")
+    board.place_mark(5, " O ")
+    board.place_mark(6, " O ")
+    board.place_mark(7, " O ")
+    board.place_mark(8, " X ")
+    board.place_mark(9, " X ")
+  end
+
+  describe "full?" do
+    it "The board is full so the game is a Draw" do
+      expect(board.full?).to eq(true)
     end
   end
 end
