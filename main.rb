@@ -60,7 +60,9 @@ class Game
           puts "\n #{player.mark} Wins!"
           game_over = true
         elsif @board.full?
-          puts "That's a Draw"
+
+          @board.display()
+          puts "\n That's a Draw"
           game_over = true
         else
           whos_turn = ((whos_turn + 1) % players.length).to_i
